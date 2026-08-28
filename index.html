@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudyFlow - Painel de Estudos</title>
     <style>
-        /* --- ESTILOS GERAIS --- */
+        /* --- PALETA DE CORES ROSA & TEMA GERAL --- */
         * {
             margin: 0;
             padding: 0;
@@ -14,20 +13,26 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         :root {
-            --bg-color: #f4f7f6;
+            --bg-color: #fff0f5;           /* Rosa bem claro (LavenderBlush) */
             --card-bg: #ffffff;
-            --text-color: #333333;
-            --text-muted: #777777;
+            --text-color: #4a2e35;         /* Marrom/Rosa escuro para contraste */
+            --text-muted: #9c6b78;
             
-            /* Cores das Matérias */
-            --mat-matematica: #4a90e2;
-            --mat-historia: #f5a623;
-            --mat-biologia: #7ed321;
-            --mat-geografia: #9013fe;
+            /* Cores das Matérias (Tons Rosa e Pastel) */
+            --mat-matematica: #ff6b8b;     /* Rosa Vívido */
+            --mat-historia: #ffb3ba;       /* Rosa Pastel */
+            --mat-biologia: #e8a7d5;       /* Orquídea/Rosa */
+            --mat-geografia: #c792ea;      /* Lilás Pastel */
             
-            /* Urgências */
-            --alert-warning: #ffab00;
+            /* Urgências & Destaques */
+            --primary-pink: #ff4081;       /* Rosa Principal */
+            --primary-hover: #f50057;
+            --alert-warning: #ffb74d;
             --alert-danger: #ff5252;
         }
 
@@ -42,15 +47,15 @@
             margin: 0 auto;
         }
 
-        /* --- HEADER --- */
+        /* --- HEADER & NAVEGAÇÃO --- */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background-color: var(--card-bg);
             padding: 20px 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.08);
             margin-bottom: 25px;
         }
 
@@ -62,22 +67,46 @@
 
         .logo h1 {
             font-size: 1.8rem;
-            color: #2c3e50;
+            color: var(--primary-pink);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #fce4ec;
+            color: var(--primary-pink);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-pink);
+            color: white;
         }
 
         .quick-add-btn {
-            background-color: #27ae60;
+            background-color: var(--primary-pink);
             color: white;
             border: none;
             padding: 10px 18px;
-            border-radius: 8px;
+            border-radius: 20px;
             font-weight: bold;
             cursor: pointer;
+            text-decoration: none;
             transition: background 0.2s;
         }
 
         .quick-add-btn:hover {
-            background-color: #219150;
+            background-color: var(--primary-hover);
         }
 
         /* --- FILTROS DE MATÉRIAS --- */
@@ -98,21 +127,23 @@
         }
 
         .tag {
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 20px;
             color: white;
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            opacity: 0.8;
+            opacity: 0.7;
             transition: opacity 0.2s, transform 0.2s;
         }
 
         .tag:hover, .tag.active {
             opacity: 1;
             transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
         }
 
+        .tag.todas { background-color: var(--primary-pink); }
         .tag.matematica { background-color: var(--mat-matematica); }
         .tag.historia { background-color: var(--mat-historia); }
         .tag.biologia { background-color: var(--mat-biologia); }
@@ -135,7 +166,7 @@
         .section-title {
             font-size: 1.3rem;
             margin-bottom: 15px;
-            color: #2c3e50;
+            color: var(--primary-pink);
         }
 
         .cards-list {
@@ -146,17 +177,17 @@
 
         .task-card {
             background-color: var(--card-bg);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 20px;
             border-left: 6px solid #ccc;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
             display: flex;
             flex-direction: column;
             gap: 12px;
-            position: relative;
         }
 
         .task-card.matematica { border-left-color: var(--mat-matematica); }
+        .task-card.historia { border-left-color: var(--mat-historia); }
         .task-card.biologia { border-left-color: var(--mat-biologia); }
         .task-card.geografia { border-left-color: var(--mat-geografia); }
 
@@ -172,16 +203,16 @@
         }
 
         .badge-countdown {
-            padding: 4px 10px;
+            padding: 4px 12px;
             border-radius: 12px;
             font-size: 0.8rem;
             font-weight: bold;
-            background-color: #eee;
+            background-color: #fce4ec;
+            color: var(--primary-pink);
         }
 
-        /* Alertas de urgência */
         .task-card.urgent {
-            background-color: #fff5f5;
+            background-color: #fff0f3;
         }
         .task-card.urgent .badge-countdown {
             background-color: var(--alert-danger);
@@ -196,10 +227,10 @@
         /* Checklist Interno */
         .checklist {
             margin-top: 5px;
-            background-color: #fafafa;
-            padding: 10px 15px;
-            border-radius: 6px;
-            border: 1px solid #eee;
+            background-color: #fff8fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #f8bbd0;
         }
 
         .checklist h5 {
@@ -213,15 +244,21 @@
             align-items: center;
             gap: 8px;
             font-size: 0.9rem;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            cursor: pointer;
         }
 
-        .checklist-item.done {
+        .checklist-item input[type="checkbox"] {
+            accent-color: var(--primary-pink);
+            cursor: pointer;
+        }
+
+        .checklist-item.done span {
             text-decoration: line-through;
-            color: #aaa;
+            color: var(--text-muted);
         }
 
-        /* --- BARRA LATERAL (CADASTRO E CALENDÁRIO) --- */
+        /* --- BARRA LATERAL --- */
         .sidebar-section {
             display: flex;
             flex-direction: column;
@@ -231,37 +268,49 @@
         .panel {
             background-color: var(--card-bg);
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
         }
 
-        /* Form Express */
+        /* Formulário Rápido */
         .express-form {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .express-form input, 
         .express-form select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+            padding: 10px 12px;
+            border: 1px solid #f8bbd0;
+            border-radius: 8px;
             outline: none;
+            background-color: #fff8fa;
+            color: var(--text-color);
+        }
+
+        .express-form input:focus, 
+        .express-form select:focus {
+            border-color: var(--primary-pink);
         }
 
         .express-form button {
-            background-color: #3498db;
+            background-color: var(--primary-pink);
             color: white;
             border: none;
-            padding: 10px;
-            border-radius: 6px;
+            padding: 12px;
+            border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s;
         }
 
-        /* Visão Semanal Simples */
+        .express-form button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Visão Semanal */
         .weekly-view {
             display: flex;
             justify-content: space-between;
@@ -280,15 +329,15 @@
             font-weight: bold;
             padding: 6px;
             border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .day-column.today .day-number {
-            background-color: #3498db;
+            background-color: var(--primary-pink);
             color: white;
         }
 
@@ -305,25 +354,30 @@
         
         <header>
             <div class="logo">
-                <span>🚀</span>
+                <span>🌸</span>
                 <h1>StudyFlow</h1>
             </div>
-            <button class="quick-add-btn">+ Nova Tarefa Expressa</button>
+            <nav class="nav-buttons">
+                <a href="#entregas-section" class="nav-btn">Entregas</a>
+                <a href="#calendario-section" class="nav-btn">Calendário</a>
+                <a href="#cadastro-section" class="quick-add-btn">+ Nova Tarefa</a>
+            </nav>
         </header>
 
         <section class="filters-section">
             <h3>Filtrar por Matéria</h3>
             <div class="filter-tags">
-                <span class="tag matematica active">Matemática</span>
-                <span class="tag historia">História</span>
-                <span class="tag biologia">Biologia</span>
-                <span class="tag geografia">Geografia</span>
+                <span class="tag todas active" data-filter="all">Todas</span>
+                <span class="tag matematica" data-filter="matematica">Matemática</span>
+                <span class="tag historia" data-filter="historia">História</span>
+                <span class="tag biologia" data-filter="biologia">Biologia</span>
+                <span class="tag geografia" data-filter="geografia">Geografia</span>
             </div>
         </section>
 
         <div class="dashboard-grid">
             
-            <main>
+            <main id="entregas-section">
                 <h2 class="section-title">Próximas Entregas</h2>
                 
                 <div class="cards-list">
@@ -333,7 +387,7 @@
                             <span class="task-title">Entrega de Biologia - Relatório</span>
                             <span class="badge-countdown">⚠️ Faltam menos de 24h</span>
                         </div>
-                        <p style="font-size: 0.9rem; color: #555;">Notificação ativa: WhatsApp & Navegador</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Notificação ativa: WhatsApp & Navegador</p>
                     </div>
 
                     <div class="task-card matematica warning">
@@ -351,18 +405,18 @@
                         
                         <div class="checklist">
                             <h5>Sub-etapas do trabalho:</h5>
-                            <div class="checklist-item done">
-                                <input type="checkbox" checked disabled>
+                            <label class="checklist-item done">
+                                <input type="checkbox" checked>
                                 <span>Pesquisar o tema</span>
-                            </div>
-                            <div class="checklist-item">
-                                <input type="checkbox" disabled>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
                                 <span>Escrever o texto</span>
-                            </div>
-                            <div class="checklist-item">
-                                <input type="checkbox" disabled>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
                                 <span>Montar os slides</span>
-                            </div>
+                            </label>
                         </div>
                     </div>
 
@@ -371,23 +425,23 @@
 
             <aside class="sidebar-section">
                 
-                <div class="panel">
+                <div class="panel" id="cadastro-section">
                     <h2 class="section-title" style="font-size: 1.1rem;">⚡ Cadastro Rápido</h2>
-                    <form class="express-form" onsubmit="event.preventDefault();">
-                        <input type="text" placeholder="Nome do trabalho ou prova..." required>
-                        <select required>
+                    <form class="express-form">
+                        <input type="text" id="task-name" placeholder="Nome do trabalho ou prova..." required>
+                        <select id="task-subject" required>
                             <option value="" disabled selected>Escolha a Matéria</option>
                             <option value="matematica">Matemática</option>
                             <option value="historia">História</option>
                             <option value="biologia">Biologia</option>
                             <option value="geografia">Geografia</option>
                         </select>
-                        <input type="date" required>
+                        <input type="date" id="task-date" required>
                         <button type="submit">Salvar Tarefa</button>
                     </form>
                 </div>
 
-                <div class="panel">
+                <div class="panel" id="calendario-section">
                     <h2 class="section-title" style="font-size: 1.1rem;">📅 Visão da Semana</h2>
                     <div class="weekly-view">
                         <div class="day-column">
@@ -420,5 +474,69 @@
         </div>
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. ADICIONAR NOVA TAREFA VIA FORMULÁRIO
+            const form = document.querySelector('.express-form');
+            const cardsList = document.querySelector('.cards-list');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('task-name').value;
+                const subject = document.getElementById('task-subject').value;
+                const date = document.getElementById('task-date').value;
+
+                // Formatar a data para exibição simples
+                const formattedDate = date.split('-').reverse().slice(0, 2).join('/');
+
+                const newCard = document.createElement('div');
+                newCard.className = `task-card ${subject}`;
+                newCard.innerHTML = `
+                    <div class="task-header">
+                        <span class="task-title">${name}</span>
+                        <span class="badge-countdown">Entrega: ${formattedDate}</span>
+                    </div>
+                `;
+
+                cardsList.prepend(newCard);
+                form.reset();
+            });
+
+            // 2. FILTRAR POR MATÉRIA
+            const tags = document.querySelectorAll('.filter-tags .tag');
+
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    tags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+
+                    const filter = tag.getAttribute('data-filter');
+                    const cards = document.querySelectorAll('.task-card');
+
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.classList.contains(filter)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 3. ALTERNAR CHECKLIST (MARCAR/DESMARCAR)
+            document.addEventListener('change', (e) => {
+                if (e.target.matches('.checklist-item input[type="checkbox"]')) {
+                    const label = e.target.closest('.checklist-item');
+                    if (e.target.checked) {
+                        label.classList.add('done');
+                    } else {
+                        label.classList.remove('done');
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>
